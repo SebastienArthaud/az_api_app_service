@@ -1,6 +1,8 @@
 locals {
   private_endpoint_name = "PEP-EUR-FR-${var.environment}-${upper(var.name)}"
 
+  stack_version = "${var.stack_name}|${var.stack_version}"
+
 }
 
 resource "azapi_resource" "aas" {
@@ -16,7 +18,7 @@ resource "azapi_resource" "aas" {
         alwaysOn                            = true
         functionAppScaleLimit               = 0
         http20Enabled                       = false
-        linuxFxVersion                      = ""
+        linuxFxVersion                      = local.stack_version
         minimumElasticInstanceCount         = 1
         numberOfWorkers                     = 1
         ipSecurityRestrictionsDefaultAction = var.network_rules_default_action

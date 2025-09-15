@@ -127,3 +127,15 @@ variable "workspace_id" {
   description = "ID du Log Analytics Workspace"
   default     = null
 }
+
+variable "stack_name" {
+  type        = string
+  description = "Nom du stack utilisé, peut être DOTNETCORE, PHP, NODE, PYTHON, JAVA"
+  default     = null
+}
+
+variable "stack_version" {
+  type        = string
+  description = "Version de la stack utilisée"
+  default     = null
+}
