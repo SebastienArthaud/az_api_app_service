@@ -139,3 +139,9 @@ variable "stack_version" {
   description = "Version de la stack utilisée"
   default     = null
 }
+
+variable "health_check_path" {
+  type        = string
+  description = "health_check_path"
+  default     = null
+}

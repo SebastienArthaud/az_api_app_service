@@ -36,6 +36,7 @@
 | <a name="input_service_plan_id"></a> [service\_plan\_id](#input\_service\_plan\_id) | ID du Service Plan pour héberger la WebApp | `string` | n/a | yes |
 | <a name="input_client_affinity_enabled"></a> [client\_affinity\_enabled](#input\_client\_affinity\_enabled) | Should Client Affinity be enabled? | `bool` | `false` | no |
 | <a name="input_enable_logs_analytics"></a> [enable\_logs\_analytics](#input\_enable\_logs\_analytics) | Activer ou non les log analytics (permet une meilleurs analyse des évènements) | `bool` | `false` | no |
+| <a name="input_health_check_path"></a> [health\_check\_path](#input\_health\_check\_path) | health\_check\_path | `string` | `null` | no |
 | <a name="input_https_only"></a> [https\_only](#input\_https\_only) | Should the Linux Web App require HTTPS connections. | `bool` | `true` | no |
 | <a name="input_identity_type"></a> [identity\_type](#input\_identity\_type) | Type identité à activer sur la ressource ('UserAssigned' et 'SystemAssigned' sont les eules valeurs autorisées) | `string` | `"SystemAssigned"` | no |
 | <a name="input_location"></a> [location](#input\_location) | Localisation Azure | `string` | `"westeurope"` | no |

@@ -23,6 +23,7 @@ resource "azapi_resource" "aas" {
         numberOfWorkers                     = 1
         ipSecurityRestrictionsDefaultAction = var.network_rules_default_action
         ipSecurityRestrictions              = var.network_rules_allowed_ips
+        healthCheckPath                     = var.health_check_path
       }
       virtualNetworkSubnetId = var.virtual_network_subnet_id
     }
