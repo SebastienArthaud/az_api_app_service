@@ -26,6 +26,7 @@ resource "azapi_resource" "aas" {
         healthCheckPath                     = var.health_check_path
       }
       virtualNetworkSubnetId = var.virtual_network_subnet_id
+      vnetRouteAllEnabled    = var.outbound_config_routed_internet_traffic
     }
   }
   ignore_casing             = false
@@ -47,7 +48,7 @@ resource "azapi_resource" "aas" {
 
 
 module "aas_private_endpoint" {
-  count                               = var.public_network_access_enabled == false ? 1 : 0
+  count                               = var.public_network_access_enabled == false || var.create_private_endpoint == true ? 1 : 0
   source                              = "../azure_private_endpoint"
   private_endpoint_name               = local.private_endpoint_name
   subnet_name                         = var.private_endpoint_subnet_name

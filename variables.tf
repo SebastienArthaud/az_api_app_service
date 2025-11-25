@@ -49,6 +49,12 @@ variable "virtual_network_subnet_id" {
   default     = null
 }
 
+variable "outbound_config_routed_internet_traffic" {
+  type        = bool
+  description = "Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied ?"
+  default     = false
+}
+
 
 variable "tags" {
   type        = map(string)
@@ -144,4 +150,15 @@ variable "health_check_path" {
   type        = string
   description = "health_check_path"
   default     = null
+}
+
+variable "create_private_endpoint" {
+  type        = bool
+  description = <<DESCRIPTION
+  Paramètre utilisé si nous voulons forcer la création d'un private endpoint.
+  Dans ce cas la variable "public_network_access_enabled" sera bypassée pour la création de la ressource "Private endpoint". Mais aura
+  quand même un impact sur l'accès public de l'api app service.
+  DESCRIPTION
+
+  default = false
 }
